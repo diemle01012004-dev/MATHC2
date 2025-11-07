@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường Hợp Bằng Nhau Của Tam Giác</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --accent-color: #FF9800;
+            --background-color: #f5f5f5;
+            --text-color: #333;
+            --card-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .language-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .language-btn {
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .intro {
+            background-color: var(--card-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cases-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .triangle-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+
+        .triangle {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .triangle svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .triangle-label {
+            position: absolute;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .case-description {
+            margin-bottom: 1rem;
+        }
+
+        .case-example {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .interactive-section {
+            background-color: var(--card-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .interactive-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .control-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: #1976D2;
+        }
+
+        .interactive-canvas {
+            width: 100%;
+            height: 300px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-section {
+            background-color: var(--card-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background-color: #e0e0e0;
+        }
+
+        .quiz-option.selected {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            display: block;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: #FFEBEE;
+            color: #C62828;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cases-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .triangle-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .triangle {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 id="header-title">Các Trường Hợp Bằng Nhau Của Tam Giác</h1>
+        <p id="header-subtitle">Học Toán qua hình ảnh sinh động và tương tác</p>
+    </header>
+
+    <div class="container">
+        <div class="language-toggle">
+            <button class="language-btn active" id="btn-vietnamese">Tiếng Việt</button>
+            <button class="language-btn" id="btn-english">English</button>
+        </div>
+
+        <section class="intro">
+            <h2 id="intro-title">Giới thiệu</h2>
+            <p id="intro-text">Hai tam giác được gọi là bằng nhau khi chúng có cùng hình dạng và kích thước. Có 4 trường hợp bằng nhau cơ bản của tam giác mà chúng ta sẽ học trong bài này.</p>
+        </section>
+
+        <section class="cases-container" id="cases-container">
+            <!-- Các trường hợp bằng nhau sẽ được thêm bằng JavaScript -->
+        </section>
+
+        <section class="interactive-section">
+            <h2 id="interactive-title">Tương tác với Tam Giác</h2>
+            <p id="interactive-description">Kéo các điểm để thay đổi hình dạng tam giác và quan sát các trường hợp bằng nhau.</p>
+            
+            <div class="interactive-controls">
+                <button class="control-btn" id="btn-reset">Đặt lại</button>
+                <button class="control-btn" id="btn-show-c-c">Hiển thị C-C-C</button>
+                <button class="control-btn" id="btn-show-c-g-c">Hiển thị C-G-C</button>
+                <button class="control-btn" id="btn-show-g-c-g">Hiển thị G-C-G</button>
+            </div>
+            
+            <div class="interactive-canvas" id="interactive-canvas">
+                <!-- Canvas cho tương tác sẽ được thêm bằng JavaScript -->
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2 id="quiz-title">Kiểm tra kiến thức</h2>
+            
+            <div class="quiz-question">
+                <p id="quiz-question">Hai tam giác có 3 cạnh tương ứng bằng nhau thì bằng nhau theo trường hợp nào?</p>
+            </div>
+            
+            <div class="quiz-options">
+                <div class="quiz-option" data-value="c-c-c">C-C-C</div>
+                <div class="quiz-option" data-value="c-g-c">C-G-C</div>
+                <div class="quiz-option" data-value="g-c-g">G-C-G</div>
+                <div class="quiz-option" data-value="g-g-g">G-G-G</div>
+            </div>
+            
+            <button class="control-btn" id="btn-submit">Kiểm tra</button>
+            
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p id="footer-text">Ứng dụng học tập về tam giác - Dành cho học sinh tiểu học</p>
+    </footer>
+
+    <script>
+        // Dữ liệu song ngữ
+        const translations = {
+            vi: {
+                header: {
+                    title: "Các Trường Hợp Bằng Nhau Của Tam Giác",
+                    subtitle: "Học Toán qua hình ảnh sinh động và tương tác"
+                },
+                intro: {
+                    title: "Giới thiệu",
+                    text: "Hai tam giác được gọi là bằng nhau khi chúng có cùng hình dạng và kích thước. Có 4 trường hợp bằng nhau cơ bản của tam giác mà chúng ta sẽ học trong bài này."
+                },
+                cases: {
+                    ccc: {
+                        title: "Cạnh - Cạnh - Cạnh (C-C-C)",
+                        description: "Nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau.",
+                        example: "Ví dụ: Nếu AB = DE, BC = EF, và AC = DF thì ΔABC = ΔDEF"
+                    },
+                    cgc: {
+                        title: "Cạnh - Góc - Cạnh (C-G-C)",
+                        description: "Nếu hai cạnh và góc xen giữa của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác đó bằng nhau.",
+                        example: "Ví dụ: Nếu AB = DE, ∠B = ∠E, và BC = EF thì ΔABC = ΔDEF"
+                    },
+                    gcg: {
+                        title: "Góc - Cạnh - Góc (G-C-G)",
+                        description: "Nếu một cạnh và hai góc kề của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác đó bằng nhau.",
+                        example: "Ví dụ: Nếu ∠A = ∠D, AB = DE, và ∠B = ∠E thì ΔABC = ΔDEF"
+                    },
+                    chcg: {
+                        title: "Cạnh huyền - Góc nhọn (Cạnh huyền - Góc nhọn)",
+                        description: "Nếu cạnh huyền và một góc nhọn của tam giác vuông này bằng cạnh huyền và một góc nhọn của tam giác vuông kia thì hai tam giác đó bằng nhau.",
+                        example: "Ví dụ: Nếu AC = DF (cạnh huyền) và ∠B = ∠E (góc nhọn) thì ΔABC = ΔDEF"
+                    }
+                },
+                interactive: {
+                    title: "Tương tác với Tam Giác",
+                    description: "Kéo các điểm để thay đổi hình dạng tam giác và quan sát các trường hợp bằng nhau.",
+                    reset: "Đặt lại",
+                    showCCC: "Hiển thị C-C-C",
+                    showCGC: "Hiển thị C-G-C",
+                    showGCG: "Hiển thị G-C-G"
+                },
+                quiz: {
+                    title: "Kiểm tra kiến thức",
+                    question: "Hai tam giác có 3 cạnh tương ứng bằng nhau thì bằng nhau theo trường hợp nào?",
+                    submit: "Kiểm tra",
+                    correct: "Chính xác! Bạn đã trả lời đúng.",
+                    incorrect: "Chưa đúng. Hãy thử lại!"
+                },
+                footer: {
+                    text: "Ứng dụng học tập về tam giác - Dành cho học sinh tiểu học"
+                }
+            },
+            en: {
+                header: {
+                    title: "Cases of Triangle Congruence",
+                    subtitle: "Learning Math through vivid and interactive images"
+                },
+                intro: {
+                    title: "Introduction",
+                    text: "Two triangles are called congruent when they have the same shape and size. There are 4 basic cases of triangle congruence that we will learn in this lesson."
+                },
+                cases: {
+                    ccc: {
+                        title: "Side-Side-Side (SSS)",
+                        description: "If three sides of one triangle are equal to three sides of another triangle, then the triangles are congruent.",
+                        example: "Example: If AB = DE, BC = EF, and AC = DF then ΔABC ≅ ΔDEF"
+                    },
+                    cgc: {
+                        title: "Side-Angle-Side (SAS)",
+                        description: "If two sides and the included angle of one triangle are equal to two sides and the included angle of another triangle, then the triangles are congruent.",
+                        example: "Example: If AB = DE, ∠B = ∠E, and BC = EF then ΔABC ≅ ΔDEF"
+                    },
+                    gcg: {
+                        title: "Angle-Side-Angle (ASA)",
+                        description: "If one side and two adjacent angles of one triangle are equal to one side and two adjacent angles of another triangle, then the triangles are congruent.",
+                        example: "Example: If ∠A = ∠D, AB = DE, and ∠B = ∠E then ΔABC ≅ ΔDEF"
+                    },
+                    chcg: {
+                        title: "Hypotenuse-Acute Angle (Hypotenuse-Acute Angle)",
+                        description: "If the hypotenuse and one acute angle of a right triangle are equal to the hypotenuse and one acute angle of another right triangle, then the triangles are congruent.",
+                        example: "Example: If AC = DF (hypotenuse) and ∠B = ∠E (acute angle) then ΔABC ≅ ΔDEF"
+                    }
+                },
+                interactive: {
+                    title: "Interact with Triangles",
+                    description: "Drag the points to change the shape of the triangle and observe the congruence cases.",
+                    reset: "Reset",
+                    showCCC: "Show SSS",
+                    showCGC: "Show SAS",
+                    showGCG: "Show ASA"
+                },
+                quiz: {
+                    title: "Knowledge Check",
+                    question: "Two triangles with three corresponding equal sides are congruent by which case?",
+                    submit: "Check",
+                    correct: "Correct! You answered correctly.",
+                    incorrect: "Not quite right. Try again!"
+                },
+                footer: {
+                    text: "Triangle learning application - For elementary students"
+                }
+            }
+        };
+
+        // Biến toàn cục
+        let currentLanguage = 'vi';
+        let selectedQuizOption = null;
+
+        // Hàm chuyển đổi ngôn ngữ
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Cập nhật giao diện
+            document.getElementById('header-title').textContent = translations[lang].header.title;
+            document.getElementById('header-subtitle').textContent = translations[lang].header.subtitle;
+            document.getElementById('intro-title').textContent = translations[lang].intro.title;
+            document.getElementById('intro-text').textContent = translations[lang].intro.text;
+            document.getElementById('interactive-title').textContent = translations[lang].interactive.title;
+            document.getElementById('interactive-description').textContent = translations[lang].interactive.description;
+            document.getElementById('btn-reset').textContent = translations[lang].interactive.reset;
+            document.getElementById('btn-show-c-c').textContent = translations[lang].interactive.showCCC;
+            document.getElementById('btn-show-c-g-c').textContent = translations[lang].interactive.showCGC;
+            document.getElementById('btn-show-g-c-g').textContent = translations[lang].interactive.showGCG;
+            document.getElementById('quiz-title').textContent = translations[lang].quiz.title;
+            document.getElementById('quiz-question').textContent = translations[lang].quiz.question;
+            document.getElementById('btn-submit').textContent = translations[lang].quiz.submit;
+            document.getElementById('footer-text').textContent = translations[lang].footer.text;
+            
+            // Cập nhật nút ngôn ngữ
+            document.getElementById('btn-vietnamese').classList.toggle('active', lang === 'vi');
+            document.getElementById('btn-english').classList.toggle('active', lang === 'en');
+            
+            // Cập nhật các thẻ trường hợp
+            updateCaseCards();
+        }
+
+        // Hàm cập nhật các thẻ trường hợp
+        function updateCaseCards() {
+            const container = document.getElementById('cases-container');
+            container.innerHTML = '';
+            
+            const cases = translations[currentLanguage].cases;
+            
+            for (const [key, value] of Object.entries(cases)) {
+                const card = document.createElement('div');
+                card.className = 'case-card';
+                
+                card.innerHTML = `
+                    <h3>${value.title}</h3>
+                    <div class="triangle-container">
+                        <div class="triangle" id="triangle-${key}-1">
+                            <svg viewBox="0 0 100 100">
+                                <polygon points="50,15 15,85 85,85" fill="#E3F2FD" stroke="#2196F3" stroke-width="2" />
+                            </svg>
+                            <div class="triangle-label" style="top: 20px; left: 50px;">A</div>
+                            <div class="triangle-label" style="bottom: 20px; left: 15px;">B</div>
+                            <div class="triangle-label" style="bottom: 20px; right: 15px;">C</div>
+                        </div>
+                        <div class="triangle" id="triangle-${key}-2">
+                            <svg viewBox="0 0 100 100">
+                                <polygon points="50,15 15,85 85,85" fill="#E8F5E9" stroke="#4CAF50" stroke-width="2" />
+                            </svg>
+                            <div class="triangle-label" style="top: 20px; left: 50px;">D</div>
+                            <div class="triangle-label" style="bottom: 20px; left: 15px;">E</div>
+                            <div class="triangle-label" style="bottom: 20px; right: 15px;">F</div>
+                        </div>
+                    </div>
+                    <div class="case-description">${value.description}</div>
+                    <div class="case-example">${value.example}</div>
+                `;
+                
+                container.appendChild(card);
+            }
+        }
+
+        // Hàm khởi tạo sự kiện
+        function initEvents() {
+            // Sự kiện chuyển đổi ngôn ngữ
+            document.getElementById('btn-vietnamese').addEventListener('click', () => switchLanguage('vi'));
+            document.getElementById('btn-english').addEventListener('click', () => switchLanguage('en'));
+            
+            // Sự kiện cho câu hỏi trắc nghiệm
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Bỏ chọn tất cả
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Chọn cái này
+                    this.classList.add('selected');
+                    selectedQuizOption = this.getAttribute('data-value');
+                });
+            });
+            
+            // Sự kiện nộp bài trắc nghiệm
+            document.getElementById('btn-submit').addEventListener('click', function() {
+                const feedback = document.getElementById('quiz-feedback');
+                
+                if (!selectedQuizOption) {
+                    feedback.textContent = currentLanguage === 'vi' 
+                        ? "Vui lòng chọn một đáp án!" 
+                        : "Please select an answer!";
+                    feedback.className = 'quiz-feedback incorrect';
+                    return;
+                }
+                
+                if (selectedQuizOption === 'c-c-c') {
+                    feedback.textContent = translations[currentLanguage].quiz.correct;
+                    feedback.className = 'quiz-feedback correct';
+                } else {
+                    feedback.textContent = translations[currentLanguage].quiz.incorrect;
+                    feedback.className = 'quiz-feedback incorrect';
+                }
+            });
+            
+            // Sự kiện cho các nút tương tác (giả lập)
+            document.getElementById('btn-reset').addEventListener('click', function() {
+                alert(currentLanguage === 'vi' 
+                    ? "Đã đặt lại tam giác về vị trí ban đầu!" 
+                    : "Triangle has been reset to initial position!");
+            });
+            
+            document.getElementById('btn-show-c-c').addEventListener('click', function() {
+                alert(currentLanguage === 'vi' 
+                    ? "Đang hiển thị trường hợp C-C-C" 
+                    : "Showing SSS case");
+            });
+            
+            document.getElementById('btn-show-c-g-c').addEventListener('click', function() {
+                alert(currentLanguage === 'vi' 
+                    ? "Đang hiển thị trường hợp C-G-C" 
+                    : "Showing SAS case");
+            });
+            
+            document.getElementById('btn-show-g-c-g').addEventListener('click', function() {
+                alert(currentLanguage === 'vi' 
+                    ? "Đang hiển thị trường hợp G-C-G" 
+                    : "Showing ASA case");
+            });
+        }
+
+        // Khởi tạo ứng dụng
+        function initApp() {
+            switchLanguage('vi');
+            initEvents();
+        }
+
+        // Chạy ứng dụng khi trang đã tải xong
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
